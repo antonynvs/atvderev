@@ -1,35 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
 
-function App() {
-  const [count, setCount] = useState(0)
+export function App() {
+  const [valor1, setValor1] = useState(0)
+  const [valor2, setValor2] = useState(0)
+  const [resultado, setResultado] = useState(0)
+
+  function soma(e) {
+    e.preventDefault();
+    setResultado(valor1 + valor2);
+  }
+
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div>
 
-export default App
+      <form action="">
+        <input type="number" id='valor-1 ' onChange={(e) => setValor1(e.target.valueAsNumber)} />
+        <input type="number" id='valor-2 ' onChange={(e) => setValor2(e.target.valueAsNumber)} />
+      </form>
+      
+      <button onClick={soma}>
+        Ver soma
+      </button> {resultado !== 0 &&  <p>{resultado}</p>}
+
+    </div>
+  );
+}
